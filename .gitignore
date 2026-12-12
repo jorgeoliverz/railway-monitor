@@ -1,0 +1,44 @@
+# Generated data - Medallion Architecture
+data/bronze/*
+data/silver/*
+data/gold/*
+
+# Preserve directory structure
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# IDE configuration
+.vscode/
+.idea/
+
+# macOS system files
+.DS_Store
