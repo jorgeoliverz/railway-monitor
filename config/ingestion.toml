@@ -1,0 +1,29 @@
+# Renfe Open Data sources
+
+[renfe.realtime]
+base_url = "https://gtfsrt.renfe.com"
+trip_updates = "trip_updates.json"
+vehicle_positions = "vehicle_positions.json"
+alerts = "alerts.json"
+
+[renfe.static]
+url = "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip"
+
+# HTTP client configuration
+
+[http]
+timeout = 30
+max_retries = 3
+backoff_factor = 1.0
+
+# Ingestion frequency in seconds
+
+[schedule]
+realtime_interval = 300
+static_interval = 86400
+
+# Bronze storage configuration
+
+[storage]
+bronze_path = "data/bronze"
+compression = "gzip"
