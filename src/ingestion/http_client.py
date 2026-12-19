@@ -23,3 +23,26 @@ def create_session(
     session.mount("https://", adapter)
 
     return session
+
+def get_response(
+    session: requests.Session,
+    url: str,
+    timeout: int,
+    headers: dict[str, str] | None = None,
+    stream: bool = False
+) -> requests.Response:
+    """Execute an HTTP GET request and validate the response."""
+
+    response = session.get(
+        url,
+        timeout=timeout,
+        headers=headers,
+        stream=stream
+    )
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        response.close()
+        raise
+    
+    return response
